@@ -4,9 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parseTweets, type Tweet, TweetStore } from '../lib/tweets';
 
 const fixture = (name: string): unknown =>
-  JSON.parse(
-    readFileSync(resolve(import.meta.dirname, 'fixtures', name), 'utf8'),
-  );
+  JSON.parse(readFileSync(resolve(import.meta.dirname, 'fixtures', name), 'utf8'));
 
 const byId = (tweets: Tweet[], id: string): Tweet => {
   const tweet = tweets.find((t) => t.id === id);
@@ -36,9 +34,7 @@ describe.each(['rweb', 'xweb'])('parseTweets on %s TweetDetail', (client) => {
       height: 2304,
       altText: null,
     });
-    expect(tweet.photos[1]?.url).toBe(
-      'https://pbs.twimg.com/media/HXQbOjyXkAAEhiI.jpg',
-    );
+    expect(tweet.photos[1]?.url).toBe('https://pbs.twimg.com/media/HXQbOjyXkAAEhiI.jpg');
     expect(tweet.photos[8]).toMatchObject({
       url: 'https://pbs.twimg.com/media/HXQbZmaXYAA5jnL.jpg',
       width: 3456,
@@ -55,12 +51,8 @@ describe.each(['rweb', 'xweb'])('parseTweets on %s TweetDetail', (client) => {
     );
     expect(outer.createdAt).toBe(Date.UTC(2023, 7, 27, 23, 39, 38));
     expect(outer.quotedId).toBe('1695914219370164702');
-    expect(outer.quotedUrl).toBe(
-      'https://x.com/NASAUniverse/status/1695914219370164702',
-    );
-    expect(outer.photos.map((p) => mediaId(p.url))).toEqual([
-      'F4kzhzVWEAQD2Nq',
-    ]);
+    expect(outer.quotedUrl).toBe('https://x.com/NASAUniverse/status/1695914219370164702');
+    expect(outer.photos.map((p) => mediaId(p.url))).toEqual(['F4kzhzVWEAQD2Nq']);
     expect(outer.photos[0]?.altText).toMatch(/^A completed X-ray Mirror/);
 
     const quoted = byId(tweets, '1695914219370164702');
@@ -99,9 +91,7 @@ describe('parseTweets edge cases', () => {
         },
       },
     });
-    expect(tweets.map((t) => [t.id, t.screenName, t.text])).toEqual([
-      ['4', 'author', 'limited'],
-    ]);
+    expect(tweets.map((t) => [t.id, t.screenName, t.text])).toEqual([['4', 'author', 'limited']]);
   });
 
   it('stores a retweet under the original post', () => {
@@ -125,9 +115,7 @@ describe('parseTweets edge cases', () => {
         },
       },
     });
-    expect(tweets.map((t) => [t.id, t.screenName, t.text])).toEqual([
-      ['2', 'author', 'hi & bye'],
-    ]);
+    expect(tweets.map((t) => [t.id, t.screenName, t.text])).toEqual([['2', 'author', 'hi & bye']]);
   });
 
   it('reads xweb retweets and alt texts', () => {
@@ -207,9 +195,7 @@ describe('parseTweets edge cases', () => {
                 result: {
                   text: 'long https://t.co/x',
                   entity_set: {
-                    urls: [
-                      { url: 'https://t.co/x', expanded_url: 'https://e.com' },
-                    ],
+                    urls: [{ url: 'https://t.co/x', expanded_url: 'https://e.com' }],
                   },
                 },
               },

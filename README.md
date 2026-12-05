@@ -15,7 +15,8 @@ npm install
 npm run dev
 ```
 
-`npm run dev:firefox` starts Firefox instead. `npm run check` runs type checks, Biome, the tests and `web-ext lint`.
+`npm run dev:firefox` starts Firefox instead. `npm run check` runs type checks, Oxlint, the formatting check, the tests and `web-ext lint`.
+
 ## Release
 
 Write the changes under `## Unreleased` in `CHANGES.md`, then run `npm run release -- <version>`. `npm run release -- --dry-run <version>` builds the packages into `output/` without committing anything.

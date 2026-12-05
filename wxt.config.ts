@@ -34,18 +34,12 @@ export default defineConfig({
         128: 'img/icon_128.png',
       },
       permissions: ['contextMenus', 'downloads', 'storage'],
-      host_permissions: [
-        'https://x.com/*',
-        'https://api.x.com/*',
-        'https://pbs.twimg.com/*',
-      ],
+      host_permissions: ['https://x.com/*', 'https://api.x.com/*', 'https://pbs.twimg.com/*'],
       action: {
         default_icon: 'img/icon_48.png',
         default_title: '__MSG_ext_title__',
       },
-      ...(updates && browser === 'chrome'
-        ? { update_url: `${updateBase}/updates.xml` }
-        : {}),
+      ...(updates && browser === 'chrome' ? { update_url: `${updateBase}/updates.xml` } : {}),
       browser_specific_settings: {
         gecko: {
           id: 'twopenoriginalimage@brawl345.github.com',
@@ -53,9 +47,7 @@ export default defineConfig({
           data_collection_permissions: {
             required: ['none'],
           },
-          ...(updates && browser === 'firefox'
-            ? { update_url: `${updateBase}/updates.json` }
-            : {}),
+          ...(updates && browser === 'firefox' ? { update_url: `${updateBase}/updates.json` } : {}),
         },
         gecko_android: {
           strict_min_version: '142.0',

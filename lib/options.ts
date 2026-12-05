@@ -57,9 +57,7 @@ export async function resetOptions(): Promise<void> {
   await browser.storage.local.remove(OPTION_KEYS);
 }
 
-export function onOptionsChanged(
-  listener: (options: Options) => void,
-): () => void {
+export function onOptionsChanged(listener: (options: Options) => void): () => void {
   const handler = (changes: Record<string, unknown>, area: string) => {
     if (area !== 'local' || !OPTION_KEYS.some((key) => key in changes)) {
       return;

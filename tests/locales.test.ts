@@ -8,7 +8,7 @@ const localesDir = join(root, 'public/_locales');
 const keysOf = (locale: string) =>
   Object.keys(
     JSON.parse(readFileSync(join(localesDir, locale, 'messages.json'), 'utf8')),
-  ).sort();
+  ).toSorted();
 
 const sources = (dir: string): string[] =>
   readdirSync(join(root, dir), { recursive: true, encoding: 'utf8' })
@@ -23,9 +23,7 @@ const code = [
 ].join('\n');
 
 const isUsed = (key: string) =>
-  [`'${key}'`, `"${key}"`, `__MSG_${key}__`].some((form) =>
-    code.includes(form),
-  );
+  [`'${key}'`, `"${key}"`, `__MSG_${key}__`].some((form) => code.includes(form));
 
 describe('locales', () => {
   const english = keysOf('en');

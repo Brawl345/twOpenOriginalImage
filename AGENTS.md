@@ -13,6 +13,6 @@ Chrome/Firefox WebExtension that opens X images in original size. TypeScript on 
 
 - `npm run dev` / `dev:firefox`: dev build that opens a browser (`NO_OPEN=1` skips the launch)
 - `npm run build` / `build:firefox`: production builds → `.output/{chrome,firefox}`
-- `npm run check`: types, Biome, tests and `web-ext lint`; run it after every change
-- `npm run format`: format with Biome
+- `npm run check`: types, Oxlint, Oxfmt check, tests and `web-ext lint`; run it after every change
+- `npm run format`: format with Oxfmt
 - `npm run release -- <version>`: release, see README

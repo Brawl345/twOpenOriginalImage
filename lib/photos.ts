@@ -6,10 +6,7 @@ export interface PostPhoto extends Photo {
   number: number;
 }
 
-export function collectPhotos(
-  tweets: (Tweet | null)[],
-  domUrls: string[],
-): PostPhoto[] {
+export function collectPhotos(tweets: (Tweet | null)[], domUrls: string[]): PostPhoto[] {
   const photos: PostPhoto[] = [];
   const seen = new Set<string>();
   const add = (photo: Photo, source: Tweet | null, number: number) => {
@@ -30,9 +27,6 @@ export function collectPhotos(
   return photos;
 }
 
-export function photoOwner(
-  photos: PostPhoto[],
-  fallback: Tweet | null,
-): Tweet | null {
+export function photoOwner(photos: PostPhoto[], fallback: Tweet | null): Tweet | null {
   return photos.find((photo) => photo.source)?.source ?? fallback;
 }

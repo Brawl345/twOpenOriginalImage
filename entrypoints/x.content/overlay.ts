@@ -4,11 +4,7 @@ import { createShadowRootUi } from 'wxt/utils/content-script-ui/shadow-root';
 import { downloadFilename } from '../../lib/media-url';
 import { sendMessage } from '../../lib/messages';
 import type { Options } from '../../lib/options';
-import {
-  loadOverlayPrefs,
-  type OverlayPrefs,
-  saveOverlayPrefs,
-} from '../../lib/overlay-prefs';
+import { loadOverlayPrefs, type OverlayPrefs, saveOverlayPrefs } from '../../lib/overlay-prefs';
 import { type PostPhoto, photoOwner } from '../../lib/photos';
 import type { Tweet } from '../../lib/tweets';
 import { buildZip, fetchImage, saveZip, zipBaseName } from '../../lib/zip';
@@ -33,8 +29,7 @@ function luminance(color: string): number | null {
 
 function pageIsDark(): boolean {
   for (const element of [document.body, document.documentElement]) {
-    const value =
-      element && luminance(getComputedStyle(element).backgroundColor);
+    const value = element && luminance(getComputedStyle(element).backgroundColor);
     if (value !== null && value !== undefined) {
       return value < 0.5;
     }
@@ -74,9 +69,7 @@ export async function showOverlay(
     const photo = photos[index];
     const source = photo?.source ?? tweet;
     return downloadFilename(url, {
-      linkUrl: source
-        ? `${source.url}/photo/${photo?.number ?? index + 1}`
-        : undefined,
+      linkUrl: source ? `${source.url}/photo/${photo?.number ?? index + 1}` : undefined,
       sameAsZip: options.SAME_FILENAME_AS_IN_ZIP,
       suppressSuffix: options.SUPPRESS_FILENAME_SUFFIX,
     });
@@ -98,8 +91,7 @@ export async function showOverlay(
         initialSize: prefs?.size ?? 'fit-window',
         initialBackground: prefs?.background ?? 'black',
         filename,
-        postUrl: (index: number) =>
-          (photos[index]?.source ?? tweet)?.url ?? null,
+        postUrl: (index: number) => (photos[index]?.source ?? tweet)?.url ?? null,
         onClose: () => ui.remove(),
         onDownload: (index: number, url: string) => {
           sendMessage({
@@ -109,8 +101,8 @@ export async function showOverlay(
           }).catch(console.error);
         },
         onZip: tweet ? (urls: string[]) => zip(tweet, photos, urls) : null,
-        onPrefs: (prefs: OverlayPrefs) => {
-          saveOverlayPrefs(prefs).catch(console.error);
+        onPrefs: (next: OverlayPrefs) => {
+          saveOverlayPrefs(next).catch(console.error);
         },
       });
       app.mount(container);

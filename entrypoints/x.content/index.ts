@@ -1,21 +1,10 @@
 import buttonCss from './style.css?inline';
-import {
-  type Adapter,
-  detectAdapter,
-  photoImages,
-  photoLink,
-  statusId,
-} from '../../lib/adapters';
+import { type Adapter, detectAdapter, photoImages, photoLink, statusId } from '../../lib/adapters';
 import { isHookMessage } from '../../lib/graphql-hook';
 import { t } from '../../lib/i18n';
 import { findValidImageUrl, mediaId, tabUrl } from '../../lib/media-url';
 import { sendMessage } from '../../lib/messages';
-import {
-  DEFAULT_OPTIONS,
-  loadOptions,
-  type Options,
-  onOptionsChanged,
-} from '../../lib/options';
+import { DEFAULT_OPTIONS, loadOptions, type Options, onOptionsChanged } from '../../lib/options';
 import { collectPhotos } from '../../lib/photos';
 import { type Tweet, TweetStore } from '../../lib/tweets';
 import { showOverlay } from './overlay';
@@ -117,9 +106,7 @@ export default defineContentScript({
       }
       let index = -1;
       if (focus.mediaId) {
-        index = photos.findIndex(
-          (photo) => mediaId(photo.url) === focus.mediaId,
-        );
+        index = photos.findIndex((photo) => mediaId(photo.url) === focus.mediaId);
       } else if (focus.photoNumber) {
         index = focus.photoNumber - 1;
       }
@@ -169,14 +156,8 @@ export default defineContentScript({
     const buttonTitle = () => {
       const alt = /Mac/.test(navigator.platform) ? 'Option' : 'Alt';
       const [click, altClick] = options.DISPLAY_ALL_IN_ONE_PAGE
-        ? [
-            'DISPLAY_ALL_IN_ONE_PAGE_DESCRIPTION',
-            'DISPLAY_ONE_PER_PAGE_DESCRIPTION',
-          ]
-        : [
-            'DISPLAY_ONE_PER_PAGE_DESCRIPTION',
-            'DISPLAY_ALL_IN_ONE_PAGE_DESCRIPTION',
-          ];
+        ? ['DISPLAY_ALL_IN_ONE_PAGE_DESCRIPTION', 'DISPLAY_ONE_PER_PAGE_DESCRIPTION']
+        : ['DISPLAY_ONE_PER_PAGE_DESCRIPTION', 'DISPLAY_ALL_IN_ONE_PAGE_DESCRIPTION'];
       return `[Click]: ${t(click)} / ${alt}+[Click]: ${t(altClick)}`;
     };
 
@@ -191,9 +172,7 @@ export default defineContentScript({
       button.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
-        openFromButton(button, detectAdapter(document), event).catch(
-          console.error,
-        );
+        openFromButton(button, detectAdapter(document), event).catch(console.error);
       });
       container.append(button);
       return container;
@@ -305,9 +284,7 @@ export default defineContentScript({
           return;
         }
         const link = photoLink(event.target);
-        const img = link?.querySelector<HTMLImageElement>(
-          'img[src*="pbs.twimg.com/media/"]',
-        );
+        const img = link?.querySelector<HTMLImageElement>('img[src*="pbs.twimg.com/media/"]');
         if (!link || !img) {
           return;
         }
@@ -315,12 +292,8 @@ export default defineContentScript({
         event.stopImmediatePropagation();
         const post = outermostArticle(link);
         const adapter = detectAdapter(document);
-        const tweetId =
-          (post && adapter.tweetId(post)) ??
-          statusId(link.getAttribute('href'));
-        openPhotos(tweetId, post, event, { mediaId: mediaId(img.src) }).catch(
-          console.error,
-        );
+        const tweetId = (post && adapter.tweetId(post)) ?? statusId(link.getAttribute('href'));
+        openPhotos(tweetId, post, event, { mediaId: mediaId(img.src) }).catch(console.error);
       },
       true,
     );
@@ -337,9 +310,7 @@ export default defineContentScript({
 
     const keyTarget = (adapter: Adapter) => {
       const focused = outermostArticle(
-        document.activeElement instanceof Element
-          ? document.activeElement
-          : null,
+        document.activeElement instanceof Element ? document.activeElement : null,
       );
       if (focused) {
         return focused;
@@ -349,9 +320,7 @@ export default defineContentScript({
       }
       const id = statusId(location.pathname);
       return id
-        ? (adapter
-            .findPosts(document)
-            .find((post) => adapter.tweetId(post) === id) ?? null)
+        ? (adapter.findPosts(document).find((post) => adapter.tweetId(post) === id) ?? null)
         : null;
     };
 

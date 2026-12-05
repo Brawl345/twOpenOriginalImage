@@ -18,20 +18,14 @@ export function statusId(href: string | null | undefined): string | null {
   return href?.match(STATUS_RE)?.[1] ?? null;
 }
 
-export function viewerLocation(
-  pathname: string,
-): { tweetId: string; photoNumber: number } | null {
+export function viewerLocation(pathname: string): { tweetId: string; photoNumber: number } | null {
   const match = pathname.match(VIEWER_RE);
-  return match?.[1] && match[2]
-    ? { tweetId: match[1], photoNumber: Number(match[2]) }
-    : null;
+  return match?.[1] && match[2] ? { tweetId: match[1], photoNumber: Number(match[2]) } : null;
 }
 
 export function photoImages(post: HTMLElement): HTMLImageElement[] {
   return Array.from(
-    post.querySelectorAll<HTMLImageElement>(
-      'a[href*="/photo/"] img[src*="pbs.twimg.com/media/"]',
-    ),
+    post.querySelectorAll<HTMLImageElement>('a[href*="/photo/"] img[src*="pbs.twimg.com/media/"]'),
   );
 }
 

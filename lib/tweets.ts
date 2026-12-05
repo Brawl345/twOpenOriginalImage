@@ -17,7 +17,6 @@ export interface Tweet {
   photos: Photo[];
 }
 
-// biome-ignore lint/suspicious/noExplicitAny: GraphQL responses are untyped
 type Json = any;
 
 interface UrlEntity {
@@ -28,9 +27,7 @@ interface UrlEntity {
 const TWITTER_EPOCH_MS = 1288834974657;
 
 function unwrap(result: Json): Json {
-  return result?.__typename === 'TweetWithVisibilityResults'
-    ? result.tweet
-    : result;
+  return result?.__typename === 'TweetWithVisibilityResults' ? result.tweet : result;
 }
 
 function tweetId(result: Json): string | null {
@@ -50,16 +47,12 @@ function timestampFromId(id: string): number {
 }
 
 function createdAt(result: Json, id: string): number {
-  const ms =
-    result?.details?.created_at_ms ?? Date.parse(result?.legacy?.created_at);
+  const ms = result?.details?.created_at_ms ?? Date.parse(result?.legacy?.created_at);
   return Number.isFinite(ms) ? ms : timestampFromId(id);
 }
 
 function decodeEntities(text: string): string {
-  return text
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&amp;', '&');
+  return text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 }
 
 function expandUrls(text: string, entities: UrlEntity[]): string {
@@ -94,19 +87,14 @@ function mediaList(result: Json): Json[] {
 function tweetText(result: Json, media: Json[]): string {
   const note = result?.note_tweet?.note_tweet_results?.result;
   if (note?.text) {
-    return decodeEntities(
-      expandUrls(note.text, note.entity_set?.urls ?? []).trim(),
-    );
+    return decodeEntities(expandUrls(note.text, note.entity_set?.urls ?? []).trim());
   }
   const raw: string = result?.details?.full_text ?? result?.legacy?.full_text;
   if (!raw) {
     return '';
   }
-  const urls: UrlEntity[] =
-    result?.url_entities ?? result?.legacy?.entities?.urls ?? [];
-  return decodeEntities(
-    expandUrls(expandUrls(raw, urls), mediaUrlEntities(raw, media)),
-  );
+  const urls: UrlEntity[] = result?.url_entities ?? result?.legacy?.entities?.urls ?? [];
+  return decodeEntities(expandUrls(expandUrls(raw, urls), mediaUrlEntities(raw, media)));
 }
 
 function photos(media: Json[]): Photo[] {
@@ -122,11 +110,9 @@ function photos(media: Json[]): Photo[] {
 
 function quoted(result: Json): { id: string | null; url: string | null } {
   const quotedResult = unwrap(
-    result?.quoted_tweet_results?.result ??
-      result?.quoted_status_result?.result,
+    result?.quoted_tweet_results?.result ?? result?.quoted_status_result?.result,
   );
-  const permalink: string | undefined =
-    result?.legacy?.quoted_status_permalink?.expanded;
+  const permalink: string | undefined = result?.legacy?.quoted_status_permalink?.expanded;
   const id =
     tweetId(quotedResult) ??
     result?.legacy?.quoted_status_id_str ??
@@ -150,15 +136,13 @@ function parseTweetResult(result: Json, out: Tweet[]): void {
     return;
   }
   const retweeted = unwrap(
-    tweet.legacy?.retweeted_status_results?.result ??
-      tweet.legacy?.retweeted_status_result?.result,
+    tweet.legacy?.retweeted_status_results?.result ?? tweet.legacy?.retweeted_status_result?.result,
   );
   if (retweeted) {
     parseTweetResult(retweeted, out);
     return;
   }
-  const quotedResult =
-    tweet.quoted_tweet_results?.result ?? tweet.quoted_status_result?.result;
+  const quotedResult = tweet.quoted_tweet_results?.result ?? tweet.quoted_status_result?.result;
   if (quotedResult) {
     parseTweetResult(quotedResult, out);
   }

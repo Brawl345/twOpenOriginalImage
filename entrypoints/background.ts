@@ -41,9 +41,7 @@ async function setupMenu(): Promise<void> {
   await showState(options);
 }
 
-async function downloadImage(
-  info: Browser.contextMenus.OnClickData,
-): Promise<void> {
+async function downloadImage(info: Browser.contextMenus.OnClickData): Promise<void> {
   const options = await loadOptions();
   if (!options.OPERATION || !info.srcUrl) {
     return;
@@ -92,9 +90,7 @@ export default defineBackground(() => {
   });
 
   onOptionsChanged((options) => {
-    browser.contextMenus
-      .update(MENU_ID, { title: menuTitle(options) })
-      .catch(console.error);
+    browser.contextMenus.update(MENU_ID, { title: menuTitle(options) }).catch(console.error);
     showState(options).catch(console.error);
   });
 
@@ -108,39 +104,37 @@ export default defineBackground(() => {
     browser.runtime.openOptionsPage().catch(console.error);
   });
 
-  browser.runtime.onMessage.addListener(
-    (message: Message, sender, sendResponse) => {
-      switch (message?.type) {
-        case 'fetchTweet':
-          fetchTweetResult(
-            message.id,
-            browser.i18n.getUILanguage().split('-')[0],
-          ).then(sendResponse, (error) => {
+  browser.runtime.onMessage.addListener((message: Message, sender, sendResponse) => {
+    switch (message?.type) {
+      case 'fetchTweet':
+        fetchTweetResult(message.id, browser.i18n.getUILanguage().split('-')[0]).then(
+          sendResponse,
+          (error) => {
             console.warn('guest TweetResultByRestId failed', error);
             sendResponse(null);
-          });
-          return true;
-        case 'download':
-          if (message.url.startsWith('https://pbs.twimg.com/media/')) {
-            browser.downloads
-              .download({
-                url: message.url,
-                filename: message.filename ?? undefined,
-              })
-              .catch(console.error);
-          }
-          return false;
-        case 'openTabs':
-          openTabs(message.urls, message.active, sender.tab).then(
-            () => sendResponse(null),
-            (error) => {
-              console.error(error);
-              sendResponse(null);
-            },
-          );
-          return true;
-      }
-      return false;
-    },
-  );
+          },
+        );
+        return true;
+      case 'download':
+        if (message.url.startsWith('https://pbs.twimg.com/media/')) {
+          browser.downloads
+            .download({
+              url: message.url,
+              filename: message.filename ?? undefined,
+            })
+            .catch(console.error);
+        }
+        return false;
+      case 'openTabs':
+        openTabs(message.urls, message.active, sender.tab).then(
+          () => sendResponse(null),
+          (error) => {
+            console.error(error);
+            sendResponse(null);
+          },
+        );
+        return true;
+    }
+    return false;
+  });
 });

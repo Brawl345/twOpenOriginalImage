@@ -27,7 +27,8 @@ const focused = ref(false);
         <svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5" /></svg>
       </span>
       <span class="title">{{ title }}</span>
-    </span>  </button>
+    </span>
+  </button>
 </template>
 
 <style scoped>

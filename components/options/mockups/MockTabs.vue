@@ -12,12 +12,7 @@ import MockPhoto from './MockPhoto.vue';
         </svg>
         x.com
       </span>
-      <span
-        v-for="n in 3"
-        :key="n"
-        class="tab photo-tab"
-        :class="{ active: n === 1 }"
-      >
+      <span v-for="n in 3" :key="n" class="tab photo-tab" :class="{ active: n === 1 }">
         <span class="favicon"><MockPhoto :variant="n - 1" /></span>
         img{{ n }}
       </span>

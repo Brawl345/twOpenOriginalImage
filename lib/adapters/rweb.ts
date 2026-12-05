@@ -4,9 +4,7 @@ const QUOTE = 'div[role="link"]';
 
 export const rweb: Adapter = {
   findPosts(root) {
-    return Array.from(
-      root.querySelectorAll<HTMLElement>('article[data-testid="tweet"]'),
-    );
+    return Array.from(root.querySelectorAll<HTMLElement>('article[data-testid="tweet"]'));
   },
 
   tweetId(post) {
@@ -36,9 +34,7 @@ export const rweb: Adapter = {
 
   mediaViewer(doc) {
     const location = viewerLocation(doc.location.pathname);
-    const bar = viewerBar(
-      doc.querySelector('[aria-labelledby="modal-header"]'),
-    );
+    const bar = viewerBar(doc.querySelector('[aria-labelledby="modal-header"]'));
     return location && bar ? { ...location, bar } : null;
   },
 };

@@ -2,10 +2,11 @@
 import { t } from '../../../lib/i18n';
 import MockPhoto from './MockPhoto.vue';
 
-withDefaults(
-  defineProps<{ variant?: number; pill?: boolean; highlight?: boolean }>(),
-  { variant: 0, pill: true, highlight: false },
-);
+withDefaults(defineProps<{ variant?: number; pill?: boolean; highlight?: boolean }>(), {
+  variant: 0,
+  pill: true,
+  highlight: false,
+});
 </script>
 
 <template>
@@ -30,9 +31,7 @@ withDefaults(
           d="M6 10S1.5 7.3 1.5 4.4A2.2 2.2 0 0 1 6 3.3a2.2 2.2 0 0 1 4.5 1.1C10.5 7.3 6 10 6 10z"
         />
       </svg>
-      <span v-if="pill" class="pill" :class="{ highlight }">{{
-        t('BUTTON_TEXT')
-      }}</span>
+      <span v-if="pill" class="pill" :class="{ highlight }">{{ t('BUTTON_TEXT') }}</span>
     </div>
   </div>
 </template>

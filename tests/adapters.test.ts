@@ -1,15 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import {
-  detectAdapter,
-  photoImages,
-  statusId,
-  viewerLocation,
-} from '../lib/adapters';
+import { detectAdapter, photoImages, statusId, viewerLocation } from '../lib/adapters';
 import { rweb } from '../lib/adapters/rweb';
 import { xweb } from '../lib/adapters/xweb';
 
-const media = (id: string) =>
-  `https://pbs.twimg.com/media/${id}?format=jpg&name=large`;
+const media = (id: string) => `https://pbs.twimg.com/media/${id}?format=jpg&name=large`;
 
 const setPage = (path: string, html: string) => {
   window.history.replaceState({}, '', path);

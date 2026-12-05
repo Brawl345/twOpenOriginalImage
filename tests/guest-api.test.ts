@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status });
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 describe('fetchTweetResult', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
@@ -29,16 +28,10 @@ describe('fetchTweetResult', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
     const [url, init] = fetchMock.mock.calls[1] as [string, RequestInit];
     const parsed = new URL(url);
-    expect(parsed.pathname).toBe(
-      '/graphql/U8lc5aomF5krJzZ9vJ9wxg/TweetResultByRestId',
-    );
-    expect(
-      JSON.parse(parsed.searchParams.get('variables') ?? ''),
-    ).toMatchObject({ tweetId: '5' });
+    expect(parsed.pathname).toBe('/graphql/U8lc5aomF5krJzZ9vJ9wxg/TweetResultByRestId');
+    expect(JSON.parse(parsed.searchParams.get('variables') ?? '')).toMatchObject({ tweetId: '5' });
     expect(init.credentials).toBe('omit');
-    expect((init.headers as Record<string, string>)['X-Guest-Token']).toBe(
-      'g1',
-    );
+    expect((init.headers as Record<string, string>)['X-Guest-Token']).toBe('g1');
   });
 
   it('renews the token after a failed request', async () => {
@@ -51,9 +44,7 @@ describe('fetchTweetResult', () => {
 
     expect(await fetchTweetResult('5')).toEqual({ data: 1 });
     const [, init] = fetchMock.mock.calls[3] as [string, RequestInit];
-    expect((init.headers as Record<string, string>)['X-Guest-Token']).toBe(
-      'new',
-    );
+    expect((init.headers as Record<string, string>)['X-Guest-Token']).toBe('new');
   });
 
   it('throws when the retry fails too', async () => {

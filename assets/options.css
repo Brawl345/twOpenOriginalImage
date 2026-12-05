@@ -15,8 +15,7 @@
   --mock-fg: #cfd9de;
   --mock-dim: #e1e8ed;
   --shadow: 0 1px 3px rgba(15, 20, 25, 0.08);
-  font-family:
-    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   font-size: 15px;
   line-height: 1.4;
   background: var(--sunken);

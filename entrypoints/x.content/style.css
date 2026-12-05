@@ -13,8 +13,8 @@
   background: transparent;
   color: rgb(113, 118, 123);
   font-family:
-    TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+    TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
   font-size: 13px;
   line-height: 18px;
   cursor: pointer;
@@ -27,7 +27,7 @@
   background: rgba(29, 155, 240, 0.1);
 }
 
-.xvoi-button > button[aria-busy="true"] {
+.xvoi-button > button[aria-busy='true'] {
   cursor: progress;
   opacity: 0.5;
 }

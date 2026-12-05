@@ -23,10 +23,7 @@ describe('parseImageUrl', () => {
       'https://pbs.twimg.com/media/F4kY_YoWcAENIk5?format=webp&name=small',
       { id: 'F4kY_YoWcAENIk5', format: 'webp', name: 'small' },
     ],
-    [
-      'https://pbs.twimg.com/media/A.jpg?name=900x900',
-      { id: 'A', format: 'jpg', name: '900x900' },
-    ],
+    ['https://pbs.twimg.com/media/A.jpg?name=900x900', { id: 'A', format: 'jpg', name: '900x900' }],
   ])('%s', (url, expected) => {
     expect(parseImageUrl(url)).toEqual(expected);
   });
@@ -52,9 +49,9 @@ describe('orig URLs', () => {
   });
 
   it('turns webp into jpg for orig', () => {
-    expect(
-      origCapableUrl('https://pbs.twimg.com/media/A?format=webp&name=small'),
-    ).toBe('https://pbs.twimg.com/media/A?format=jpg&name=orig');
+    expect(origCapableUrl('https://pbs.twimg.com/media/A?format=webp&name=small')).toBe(
+      'https://pbs.twimg.com/media/A?format=jpg&name=orig',
+    );
   });
 
   it('leaves other URLs alone', () => {
@@ -96,9 +93,9 @@ describe('findValidImageUrl', () => {
       calls++;
       return false;
     };
-    expect(
-      await findValidImageUrl('https://pbs.twimg.com/media/D.gif', none),
-    ).toBe('https://pbs.twimg.com/media/D?format=gif&name=orig');
+    expect(await findValidImageUrl('https://pbs.twimg.com/media/D.gif', none)).toBe(
+      'https://pbs.twimg.com/media/D?format=gif&name=orig',
+    );
     await findValidImageUrl('https://pbs.twimg.com/media/D.gif', none);
     expect(calls).toBe(8);
   });

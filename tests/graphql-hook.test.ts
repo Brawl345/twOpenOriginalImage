@@ -38,9 +38,7 @@ describe('installGraphqlHook', () => {
 
   it('posts GraphQL fetch responses and passes the response through', async () => {
     const { win, posted } = fakeWindow(async () => new Response('{"data":1}'));
-    const response = await win.fetch(
-      'https://api.x.com/graphql/q/HomeTimeline',
-    );
+    const response = await win.fetch('https://api.x.com/graphql/q/HomeTimeline');
     expect(await response.text()).toBe('{"data":1}');
     await vi.waitFor(() => expect(posted).toHaveLength(1));
     expect(posted[0]).toEqual({
@@ -51,9 +49,7 @@ describe('installGraphqlHook', () => {
   });
 
   it('resolves relative URLs, takes POST and ignores other requests', async () => {
-    const { win, posted } = fakeWindow(
-      async (input) => new Response(String(input)),
-    );
+    const { win, posted } = fakeWindow(async (input) => new Response(String(input)));
     await win.fetch('/i/api/graphql/q/TweetDetail');
     await win.fetch('/i/api/1.1/jot');
     await win.fetch('https://api.x.com/graphql/q/CreateTweet', {
@@ -67,9 +63,7 @@ describe('installGraphqlHook', () => {
   });
 
   it('skips error responses', async () => {
-    const { win, posted } = fakeWindow(
-      async () => new Response('{}', { status: 429 }),
-    );
+    const { win, posted } = fakeWindow(async () => new Response('{}', { status: 429 }));
     await win.fetch('https://api.x.com/graphql/q/HomeTimeline');
     await new Promise((resolve) => setTimeout(resolve, 10));
     expect(posted).toHaveLength(0);

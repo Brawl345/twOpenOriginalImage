@@ -86,10 +86,7 @@ function getGuestToken(renew: boolean): Promise<string> {
   return guestToken;
 }
 
-export async function fetchTweetResult(
-  tweetId: string,
-  language = 'en',
-): Promise<unknown> {
+export async function fetchTweetResult(tweetId: string, language = 'en'): Promise<unknown> {
   const query = new URLSearchParams({
     variables: JSON.stringify({
       tweetId,

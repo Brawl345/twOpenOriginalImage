@@ -37,9 +37,7 @@ const HOVER_LOCK_MS = 700;
 const root = ref<HTMLElement>();
 const scroller = ref<HTMLElement>();
 const list = ref<HTMLElement>();
-const current = ref(
-  Math.min(Math.max(props.start, 0), props.photos.length - 1),
-);
+const current = ref(Math.min(Math.max(props.start, 0), props.photos.length - 1));
 const size = ref(props.initialSize);
 const background = ref(props.initialBackground);
 const zipping = ref(false);
@@ -51,9 +49,7 @@ let hoverLockedUntil = 0;
 let drag: { x: number; y: number; moved: boolean } | null = null;
 let suppressClick = false;
 
-const dims = reactive(
-  props.photos.map(({ width, height }) => ({ width, height })),
-);
+const dims = reactive(props.photos.map(({ width, height }) => ({ width, height })));
 
 const AVAILABLE_HEIGHT = 'calc(100dvh - var(--bar) - 2px)';
 
@@ -74,9 +70,7 @@ const imageStyle = (index: number) => {
 };
 
 const ready = computed(() =>
-  dims
-    .slice(0, current.value + 1)
-    .every((dim, i) => settled[i] || (dim.width && dim.height)),
+  dims.slice(0, current.value + 1).every((dim, i) => settled[i] || (dim.width && dim.height)),
 );
 
 const close = () => props.onClose();
@@ -89,8 +83,7 @@ const behavior = (smooth: boolean): ScrollBehavior =>
   smooth && !reducedMotion ? 'smooth' : 'instant';
 
 const scrollToCurrent = (smooth: boolean) => {
-  const figure =
-    scroller.value?.querySelectorAll<HTMLElement>('figure')[current.value];
+  const figure = scroller.value?.querySelectorAll<HTMLElement>('figure')[current.value];
   if (!figure || !scroller.value) {
     return;
   }
@@ -127,8 +120,7 @@ const scrollToEdge = (bottom: boolean) => {
   el?.scrollTo({ top: bottom ? el.scrollHeight : 0, behavior: behavior(true) });
 };
 
-const savePrefs = () =>
-  props.onPrefs({ size: size.value, background: background.value });
+const savePrefs = () => props.onPrefs({ size: size.value, background: background.value });
 
 const toggleSize = async () => {
   const next = SIZE_ORDER.indexOf(size.value) + 1;
@@ -160,11 +152,7 @@ const zip = async () => {
   }
   zipping.value = true;
   try {
-    await props.onZip(
-      await Promise.all(
-        props.photos.map((photo) => findValidImageUrl(photo.url)),
-      ),
-    );
+    await props.onZip(await Promise.all(props.photos.map((photo) => findValidImageUrl(photo.url))));
   } catch (error) {
     console.error(error);
   } finally {
@@ -362,16 +350,8 @@ onUnmounted(() => {
             <kbd>k</kbd>{{ t('OVERLAY_PREVIOUS') }}
           </button>
         </template>
-        <button type="button" @click="download()">
-          <kbd>d</kbd>{{ t('DOWNLOAD') }}
-        </button>
-        <button
-          v-if="onZip"
-          type="button"
-          :aria-busy="zipping"
-          :disabled="zipping"
-          @click="zip"
-        >
+        <button type="button" @click="download()"><kbd>d</kbd>{{ t('DOWNLOAD') }}</button>
+        <button v-if="onZip" type="button" :aria-busy="zipping" :disabled="zipping" @click="zip">
           <kbd>z</kbd>{{ t('OVERLAY_ZIP') }}
         </button>
         <button type="button" @click="toggleSize">
@@ -420,13 +400,10 @@ onUnmounted(() => {
               :href="urls[i] ?? photo.url"
               :download="urls[i] ? (filename(i, urls[i]) ?? '') : ''"
               @click.prevent.stop="download(i)"
-            >{{ t('DOWNLOAD') }}</a>
+              >{{ t('DOWNLOAD') }}</a
+            >
           </div>
-          <div
-            class="frame"
-            :class="{ sized: !!imageStyle(i) }"
-            :style="imageStyle(i)"
-          >
+          <div class="frame" :class="{ sized: !!imageStyle(i) }" :style="imageStyle(i)">
             <img
               v-if="urls[i]"
               :src="urls[i]"
@@ -457,8 +434,8 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   font-family:
-    TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+    TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
   font-size: 13px;
   line-height: 18px;
   color: var(--fg);
@@ -525,7 +502,7 @@ button:focus-visible,
   outline: none;
 }
 
-button[aria-busy="true"] {
+button[aria-busy='true'] {
   cursor: progress;
   opacity: 0.5;
 }

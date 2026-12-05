@@ -40,9 +40,7 @@ describe('collectPhotos', () => {
   });
 
   it('uses the DOM alone without data', () => {
-    expect(
-      collectPhotos([null], ['https://pbs.twimg.com/media/X.jpg']),
-    ).toHaveLength(1);
+    expect(collectPhotos([null], ['https://pbs.twimg.com/media/X.jpg'])).toHaveLength(1);
   });
 });
 

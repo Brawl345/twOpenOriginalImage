@@ -8,10 +8,7 @@ import { buildZip, tweetInfoText, zipBaseName } from '../lib/zip';
 
 const tweets = parseTweets(
   JSON.parse(
-    readFileSync(
-      resolve(import.meta.dirname, 'fixtures', 'xweb-tweet-detail-quote.json'),
-      'utf8',
-    ),
+    readFileSync(resolve(import.meta.dirname, 'fixtures', 'xweb-tweet-detail-quote.json'), 'utf8'),
   ),
 );
 const byId = (id: string): Tweet => {
@@ -71,15 +68,13 @@ describe('buildZip', () => {
   it('names each image after the post it belongs to', () => {
     const base = zipBaseName(outer);
     expect(base).toBe('NASA-1695944187999375708');
-    expect(Object.keys(files).sort()).toEqual([
+    expect(Object.keys(files).toSorted()).toEqual([
       `${base}-img1.jpg`,
       `${base}.txt`,
       `${base}.url`,
       'NASAUniverse-1695914219370164702-img1.png',
     ]);
-    expect([
-      ...(files['NASAUniverse-1695914219370164702-img1.png'] ?? []),
-    ]).toEqual([1, 1, 2]);
+    expect([...(files['NASAUniverse-1695914219370164702-img1.png'] ?? [])]).toEqual([1, 1, 2]);
   });
 
   it('takes the quoted post as owner when only it has photos', () => {
@@ -94,7 +89,7 @@ describe('buildZip', () => {
         ),
       ),
     );
-    expect(names.sort()).toEqual([
+    expect(names.toSorted()).toEqual([
       'NASAUniverse-1695914219370164702-img1.jpg',
       'NASAUniverse-1695914219370164702.txt',
       'NASAUniverse-1695914219370164702.url',

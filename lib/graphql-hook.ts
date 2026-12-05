@@ -1,5 +1,4 @@
-export const GRAPHQL_URL_RE =
-  /^https:\/\/(x\.com\/i\/api|api\.x\.com)\/graphql\//;
+export const GRAPHQL_URL_RE = /^https:\/\/(x\.com\/i\/api|api\.x\.com)\/graphql\//;
 
 const HOOK_MESSAGE_TAG = 'x-view-original-images:graphql';
 

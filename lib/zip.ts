@@ -44,20 +44,14 @@ export function buildZip(
   const mtime = new Date(tweet.createdAt);
   const base = zipBaseName(tweet);
   const files: Zippable = {
-    [`${base}.url`]: [
-      strToU8(`[InternetShortcut]\nURL=${tweet.url}\n`),
-      { mtime },
-    ],
+    [`${base}.url`]: [strToU8(`[InternetShortcut]\nURL=${tweet.url}\n`), { mtime }],
     [`${base}.txt`]: [strToU8(tweetInfoText(tweet, images, format)), { mtime }],
   };
   for (const image of images) {
     const imageFormat = parseImageUrl(image.url)?.format;
     const { screenName, id } = image.source ?? tweet;
     if (image.data && imageFormat) {
-      files[zipImageFilename(screenName, id, image.number, imageFormat)] = [
-        image.data,
-        { mtime },
-      ];
+      files[zipImageFilename(screenName, id, image.number, imageFormat)] = [image.data, { mtime }];
     }
   }
   return zipSync(files, { level: 0 });
@@ -91,10 +85,7 @@ function dataUrl(blob: Blob): Promise<string> {
   });
 }
 
-export async function saveZip(
-  filename: string,
-  bytes: Uint8Array,
-): Promise<void> {
+export async function saveZip(filename: string, bytes: Uint8Array): Promise<void> {
   const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], {
     type: 'application/zip',
   });

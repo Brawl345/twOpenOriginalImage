@@ -96,8 +96,8 @@ export function findValidImageUrl(
     result = (async () => {
       const candidates = [
         first,
-        ...IMAGE_FORMATS.filter((format) => format !== image.format).map(
-          (format) => formatImageUrl({ ...image, format }),
+        ...IMAGE_FORMATS.filter((format) => format !== image.format).map((format) =>
+          formatImageUrl({ ...image, format }),
         ),
       ];
       for (const candidate of candidates) {
@@ -149,8 +149,7 @@ export function downloadFilename(
     return null;
   }
   const link = options.sameAsZip
-    ? (options.linkUrl?.match(PHOTO_LINK_RE) ??
-      options.pageUrl?.match(PHOTO_LINK_RE))
+    ? (options.linkUrl?.match(PHOTO_LINK_RE) ?? options.pageUrl?.match(PHOTO_LINK_RE))
     : null;
   if (link?.[1] && link[2] && link[3]) {
     return zipImageFilename(link[1], link[2], Number(link[3]), image.format);

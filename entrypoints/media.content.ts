@@ -122,8 +122,7 @@ export default defineContentScript({
     }
 
     const fromSameImage =
-      document.referrer !== '' &&
-      origUrl(document.referrer) === origUrl(location.href);
+      document.referrer !== '' && origUrl(document.referrer) === origUrl(location.href);
     if (!fromSameImage && image.name !== 'orig') {
       location.replace(await findValidImageUrl(location.href));
       return;

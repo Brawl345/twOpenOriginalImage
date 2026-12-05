@@ -13,9 +13,7 @@ const PALETTES: [string, string, string][] = [
   ['#c3b5f7', '#7856ff', '#3d2a99'],
 ];
 
-const colors = computed(
-  () => PALETTES[props.variant % PALETTES.length] ?? BLUE,
-);
+const colors = computed(() => PALETTES[props.variant % PALETTES.length] ?? BLUE);
 </script>
 
 <template>

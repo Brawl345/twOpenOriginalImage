@@ -27,9 +27,7 @@ export const xweb: Adapter = {
 
   mediaViewer(doc) {
     const location = viewerLocation(doc.location.pathname);
-    const bar = viewerBar(
-      doc.querySelector('[role="dialog"][data-slot="xds-modal-surface"]'),
-    );
+    const bar = viewerBar(doc.querySelector('[role="dialog"][data-slot="xds-modal-surface"]'));
     return location && bar ? { ...location, bar } : null;
   },
 };

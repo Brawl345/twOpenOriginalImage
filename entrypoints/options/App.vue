@@ -129,11 +129,7 @@ onBeforeUnmount(() => {
       </button>
     </section>
 
-    <label
-      for="operation"
-      class="card power"
-      :class="{ on: options.OPERATION }"
-    >
+    <label for="operation" class="card power" :class="{ on: options.OPERATION }">
       <span class="power-title">{{ t('OPERATION_TITLE') }}</span>
       <ToggleSwitch id="operation" large v-bind="model('OPERATION')" />
     </label>
@@ -168,7 +164,8 @@ onBeforeUnmount(() => {
           <p class="alt-hint">{{ t('MODE_ALT_HINT', altKey) }}</p>
           <OptionRow
             class="first-row"
-            :title="t('OPTION_SWAP_IMAGE_URL')"            v-bind="model('SWAP_IMAGE_URL')"
+            :title="t('OPTION_SWAP_IMAGE_URL')"
+            v-bind="model('SWAP_IMAGE_URL')"
           >
             <MockSwap />
           </OptionRow>
@@ -179,30 +176,25 @@ onBeforeUnmount(() => {
         <h2>{{ t('SECTION_BUTTONS') }}</h2>
         <div class="card">
           <OptionRow
-            :title="t('OPTION_DISPLAY_ORIGINAL_BUTTONS')"            v-bind="model('DISPLAY_ORIGINAL_BUTTONS')"
+            :title="t('OPTION_DISPLAY_ORIGINAL_BUTTONS')"
+            v-bind="model('DISPLAY_ORIGINAL_BUTTONS')"
           >
             <MockButton />
           </OptionRow>
           <OptionRow
             v-slot="{ play }"
-            :title="t('OPTION_OVERRIDE_CLICK_EVENT')"            v-bind="model('OVERRIDE_CLICK_EVENT')"
+            :title="t('OPTION_OVERRIDE_CLICK_EVENT')"
+            v-bind="model('OVERRIDE_CLICK_EVENT')"
           >
             <MockClick :play="play" />
           </OptionRow>
-          <OptionRow
-            :title="t('OPTION_SHOW_IN_TIMELINE')"            v-bind="model('SHOW_IN_TIMELINE')"
-          >
+          <OptionRow :title="t('OPTION_SHOW_IN_TIMELINE')" v-bind="model('SHOW_IN_TIMELINE')">
             <MockTimeline />
           </OptionRow>
-          <OptionRow
-            :title="t('OPTION_SHOW_IN_DETAIL_PAGE')"            v-bind="model('SHOW_IN_DETAIL_PAGE')"
-          >
+          <OptionRow :title="t('OPTION_SHOW_IN_DETAIL_PAGE')" v-bind="model('SHOW_IN_DETAIL_PAGE')">
             <MockPostPage />
           </OptionRow>
-          <OptionRow
-            :title="t('OPTION_SHOW_IN_MEDIA_PAGE')"
-            v-bind="model('SHOW_IN_MEDIA_PAGE')"
-          >
+          <OptionRow :title="t('OPTION_SHOW_IN_MEDIA_PAGE')" v-bind="model('SHOW_IN_MEDIA_PAGE')">
             <MockMediaPage />
           </OptionRow>
           <OptionRow
@@ -218,17 +210,20 @@ onBeforeUnmount(() => {
         <h2>{{ t('SECTION_DOWNLOADS') }}</h2>
         <div class="card">
           <OptionRow
-            :title="t('OPTION_HIDE_DOWNLOAD_BUTTON_AUTOMATICALLY')"            v-bind="model('HIDE_DOWNLOAD_BUTTON_AUTOMATICALLY')"
+            :title="t('OPTION_HIDE_DOWNLOAD_BUTTON_AUTOMATICALLY')"
+            v-bind="model('HIDE_DOWNLOAD_BUTTON_AUTOMATICALLY')"
           >
             <MockDownloadBar />
           </OptionRow>
           <OptionRow
-            :title="t('OPTION_SAME_FILENAME_AS_IN_ZIP')"            v-bind="model('SAME_FILENAME_AS_IN_ZIP')"
+            :title="t('OPTION_SAME_FILENAME_AS_IN_ZIP')"
+            v-bind="model('SAME_FILENAME_AS_IN_ZIP')"
           >
             <MockFilename from="F4kzh…-orig.jpg" to="user-123-img1.jpg" />
           </OptionRow>
           <OptionRow
-            :title="t('OPTION_SUPPRESS_FILENAME_SUFFIX')"            v-bind="model('SUPPRESS_FILENAME_SUFFIX')"
+            :title="t('OPTION_SUPPRESS_FILENAME_SUFFIX')"
+            v-bind="model('SUPPRESS_FILENAME_SUFFIX')"
           >
             <MockFilename from="F4kzh…-orig.jpg" to="F4kzh….jpg" />
           </OptionRow>
@@ -251,12 +246,7 @@ onBeforeUnmount(() => {
     </div>
 
     <footer>
-      <button
-        type="button"
-        class="reset"
-        :class="{ confirming: confirmingReset }"
-        @click="reset"
-      >
+      <button type="button" class="reset" :class="{ confirming: confirmingReset }" @click="reset">
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2v3h3" />
         </svg>
@@ -323,11 +313,7 @@ h2 {
   align-items: center;
   padding: 16px 20px;
   border-color: rgba(244, 33, 46, 0.5);
-  background: linear-gradient(
-    135deg,
-    rgba(244, 33, 46, 0.1),
-    transparent 70%
-  ), var(--card);
+  background: linear-gradient(135deg, rgba(244, 33, 46, 0.1), transparent 70%), var(--card);
 }
 
 .access svg {
@@ -377,11 +363,7 @@ h2 {
 
 .power.on {
   border-color: rgba(29, 155, 240, 0.4);
-  background: linear-gradient(
-    135deg,
-    var(--blue-soft),
-    transparent 70%
-  ), var(--card);
+  background: linear-gradient(135deg, var(--blue-soft), transparent 70%), var(--card);
 }
 
 .power-title {
@@ -437,7 +419,12 @@ kbd {
   border-radius: 6px;
   background: var(--sunken);
   color: var(--text);
-  font: 600 12px / 18px ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font:
+    600 12px / 18px ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
   text-align: center;
 }
 
